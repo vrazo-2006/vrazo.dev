@@ -198,7 +198,7 @@ a:focus-visible {
 }
 
 .diagram {
-  width: min(1120px, calc(100vw - 32px));
+  width: min(2240px, calc(100vw - 32px));
   max-width: none;
   max-height: calc(100vh - 32px);
   margin: auto;
