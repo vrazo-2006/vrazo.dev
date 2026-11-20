@@ -38,5 +38,24 @@ for (const panel of panels) {
 
 fit()
 window.addEventListener('resize', fit)
+
+// ---- LC2K diagram popup ----------------------------------------------
+// The footer button toggles a modal dialog; Esc, [x], or a click on the
+// backdrop also closes it.
+const diagram = document.getElementById('lc2k')
+const diagramToggle = document.getElementById('lc2k-toggle')
+
+diagramToggle.addEventListener('click', () => {
+  if (diagram.open) diagram.close()
+  else {
+    diagram.showModal()
+    diagramToggle.setAttribute('aria-expanded', 'true')
+  }
+})
+diagram.querySelector('.diagram-close').addEventListener('click', () => diagram.close())
+diagram.addEventListener('click', (e) => {
+  if (e.target === diagram) diagram.close()
+})
+diagram.addEventListener('close', () => diagramToggle.setAttribute('aria-expanded', 'false'))
 phone.addEventListener('change', fit)
 document.fonts.ready.then(fit)

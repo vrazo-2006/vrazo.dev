@@ -172,6 +172,96 @@ a:focus-visible {
 
 .panel-content { padding: 1.4em 3ch 1.8em; }
 
+/* ---- LC2K diagram: hidden until the footer button opens it ---- */
+.page > .foot { margin-top: 4em; text-align: center; }
+
+.diagram-toggle,
+.diagram-close {
+  background: transparent;
+  border: 0;
+  padding: 0.2em 0.6ch;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.diagram-toggle { font-size: 0.75rem; opacity: 0.6; }
+.diagram-toggle:hover,
+.diagram-toggle[aria-expanded="true"] { color: var(--blue); opacity: 1; }
+.diagram-close:hover { color: var(--blue); }
+
+.diagram-toggle:focus-visible,
+.diagram-close:focus-visible {
+  outline: 1px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.diagram {
+  width: min(1120px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+}
+
+.diagram::backdrop { background: rgba(0, 0, 0, 0.72); }
+
+.diagram-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2ch;
+  padding: 0.8em 2ch;
+  border-bottom: 1px solid var(--line);
+}
+
+.diagram-head h2 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--heading);
+}
+
+.diagram-body { overflow-x: auto; padding: 1em 1.5ch; }
+
+.lc2k { display: block; width: 100%; min-width: 860px; height: auto; }
+
+.lc2k text { font-family: var(--mono); letter-spacing: 0; }
+
+.lc2k .w { fill: none; stroke: #6e6f75; stroke-width: 2; }
+.lc2k .w-blue { stroke: var(--blue); }
+.lc2k .w-brown { stroke: #c9765a; }
+.lc2k .w-red { stroke: #e2603f; }
+.lc2k .w-mag { stroke: #d66bf0; }
+.lc2k .ah-red { fill: #e2603f; }
+.lc2k .ah-mag { fill: #d66bf0; }
+.lc2k .dot { fill: #6e6f75; }
+.lc2k .dot-blue { fill: var(--blue); }
+.lc2k .dot-brown { fill: #c9765a; }
+
+.lc2k .bar { fill: #1c1d21; stroke: #3c3d42; stroke-width: 2; }
+.lc2k .field rect { fill: #1a2a42; stroke: var(--blue); stroke-width: 1.5; }
+.lc2k .field .r0 { fill: #2a2b30; stroke: #4a4b50; }
+.lc2k .box { fill: #1e1f23; stroke: #4a4b50; stroke-width: 2; }
+.lc2k .unit { fill: #2b4f86; stroke: var(--blue); stroke-width: 2; }
+.lc2k .mux { fill: #3a301b; stroke: #c9a24a; stroke-width: 2; }
+
+.lc2k .t-stage text { fill: var(--heading); font-size: 17px; font-weight: 700; text-anchor: middle; }
+.lc2k .t-field text, .lc2k .t-field { fill: var(--heading); font-size: 10px; font-weight: 700; text-anchor: middle; }
+.lc2k .t-field .t-big { font-size: 13px; }
+.lc2k .t-box text { fill: var(--text); font-size: 14px; text-anchor: middle; }
+.lc2k .t-port text { fill: var(--muted); font-size: 10px; font-style: italic; }
+.lc2k .t-reg text { fill: var(--text); font-size: 10px; font-weight: 700; text-anchor: end; }
+.lc2k .t-unit text { fill: #eaf2ff; font-size: 11px; font-weight: 700; text-anchor: middle; }
+.lc2k .t-unit .t-plus { font-size: 18px; }
+.lc2k .t-mux text { fill: #e6c877; font-size: 13px; font-weight: 700; text-anchor: middle; }
+.lc2k .t-sel text { fill: #c9a24a; font-size: 9px; font-style: italic; }
+.lc2k .t-bits text { fill: var(--blue); font-size: 9px; font-style: italic; }
+.lc2k .t-sig text { fill: var(--heading); font-size: 10px; font-weight: 700; }
+
 @media (max-width: 600px) {
   body { font-size: 14.5px; }
   .accordion { flex-direction: column; height: auto !important; }

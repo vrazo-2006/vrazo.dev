@@ -113,8 +113,262 @@
         </section>
       </div>
 
-
+      <footer class="foot">
+        <button class="diagram-toggle" id="lc2k-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="lc2k">lc2k pipeline</button>
+      </footer>
     </main>
+
+    <dialog class="diagram" id="lc2k" aria-labelledby="lc2k-title">
+      <div class="diagram-head">
+        <h2 id="lc2k-title">EECS 370 Project 3 - LC2K Pipelined Processor</h2>
+        <button class="diagram-close" type="button" aria-label="Close diagram">[x]</button>
+      </div>
+      <div class="diagram-body">
+        <svg class="lc2k" viewBox="15 55 1110 500" role="img" aria-label="LC2K five-stage pipelined processor datapath">
+          <defs>
+            <marker id="ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-red"/></marker>
+            <marker id="ah-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-mag"/></marker>
+          </defs>
+
+          <!-- Wires (drawn first so blocks sit on top) -->
+          <g class="w">
+            <!-- PC mux -->
+            <path d="M57,163 H30 V364 H50"/>
+            <path d="M95,140 H707 V203 H675"/>
+            <path d="M95,178 H175 V252"/>
+            <!-- IF -->
+            <path d="M105,230 H122"/>
+            <path d="M165,252 H188"/>
+            <path d="M88,364 H108"/>
+            <path d="M96,364 V280 H122"/>
+            <path d="M170,350 H188"/>
+            <!-- ID -->
+            <path d="M230,250 H272 V232 H435"/>
+            <path d="M230,370 H240"/>
+            <path d="M240,310 V508"/>
+            <path d="M240,310 H312"/>
+            <path d="M240,343 H312"/>
+            <path d="M240,482 H312"/>
+            <path d="M240,508 H435"/>
+            <path d="M412,313 H435"/>
+            <!-- EX -->
+            <path d="M477,232 H538"/>
+            <path d="M585,203 H633"/>
+            <path d="M477,313 H563"/>
+            <path d="M550,400 H563"/>
+            <path d="M612,355 H633"/>
+            <path d="M606,297 L633,283"/>
+            <path d="M477,508 H633"/>
+            <!-- MEM -->
+            <path d="M675,355 H710"/>
+            <path d="M695,355 V240 H828"/>
+            <path d="M675,456 H710"/>
+            <path d="M795,378 H810 V282 H828"/>
+            <path d="M868,258 H890"/>
+            <path d="M675,508 H890"/>
+            <!-- WB -->
+            <path d="M1020,258 H1063"/>
+            <path d="M932,508 H1063"/>
+            <path d="M945,508 V435 H997"/>
+            <path d="M945,468 H997"/>
+          </g>
+          <g class="w w-blue">
+            <path d="M412,482 H420 V427 H435"/>
+            <path d="M477,427 H515"/>
+            <path d="M505,427 V175 H538"/>
+          </g>
+          <g class="w w-brown">
+            <path d="M412,375 H435"/>
+            <path d="M477,375 H515"/>
+            <path d="M497,375 V456 H633"/>
+          </g>
+          <g class="w w-red">
+            <path d="M258,397 H308" marker-end="url(#ah-red)"/>
+            <path d="M1037,453 H1048 V378 H962" marker-end="url(#ah-red)"/>
+          </g>
+          <g class="w w-mag">
+            <path d="M258,420 H308" marker-end="url(#ah-mag)"/>
+            <path d="M932,258 H1020 V310 H966" marker-end="url(#ah-mag)"/>
+          </g>
+          <g class="dot">
+            <circle cx="175" cy="252" r="3"/>
+            <circle cx="96" cy="364" r="3"/>
+            <circle cx="240" cy="370" r="3"/>
+            <circle cx="240" cy="343" r="3"/>
+            <circle cx="240" cy="482" r="3"/>
+            <circle cx="695" cy="355" r="3"/>
+            <circle cx="945" cy="468" r="3"/>
+            <circle cx="945" cy="508" r="3"/>
+            <circle cx="1020" cy="258" r="3"/>
+            <circle cx="505" cy="427" r="3" class="dot-blue"/>
+            <circle cx="497" cy="375" r="3" class="dot-brown"/>
+          </g>
+
+          <!-- Pipeline registers -->
+          <g class="bar">
+            <rect x="185" y="88" width="45" height="457" rx="3"/>
+            <rect x="432" y="88" width="45" height="457" rx="3"/>
+            <rect x="630" y="88" width="45" height="457" rx="3"/>
+            <rect x="887" y="88" width="45" height="457" rx="3"/>
+            <rect x="1060" y="88" width="45" height="457" rx="3"/>
+          </g>
+          <g class="t-stage">
+            <text x="207.5" y="78">IF/ID</text>
+            <text x="454.5" y="78">ID/EX</text>
+            <text x="652.5" y="78">EX/Mem</text>
+            <text x="909.5" y="78">Mem/WB</text>
+            <text x="1082.5" y="78">WB/End</text>
+          </g>
+
+          <!-- Pipeline register fields -->
+          <g class="field">
+            <rect x="188" y="232" width="39" height="36"/>
+            <rect x="188" y="295" width="39" height="150"/>
+            <rect x="435" y="215" width="39" height="35"/>
+            <rect x="435" y="296" width="39" height="34"/>
+            <rect x="435" y="358" width="39" height="34"/>
+            <rect x="435" y="410" width="39" height="34"/>
+            <rect x="435" y="492" width="39" height="33"/>
+            <rect x="633" y="185" width="39" height="35"/>
+            <rect x="633" y="265" width="39" height="35"/>
+            <rect x="633" y="330" width="39" height="50"/>
+            <rect x="633" y="440" width="39" height="33"/>
+            <rect x="633" y="492" width="39" height="33"/>
+            <rect x="890" y="237" width="39" height="40"/>
+            <rect x="890" y="492" width="39" height="33"/>
+            <rect x="1063" y="237" width="39" height="40"/>
+            <rect x="1063" y="492" width="39" height="33"/>
+          </g>
+          <g class="t-field">
+            <text x="207.5" y="254">PC+1</text>
+            <text x="207.5" y="370" transform="rotate(90 207.5 370)" class="t-big">instruction</text>
+            <text x="454.5" y="236">PC+1</text>
+            <text x="454.5" y="317">valA</text>
+            <text x="454.5" y="379">valB</text>
+            <text x="454.5" y="431">offset</text>
+            <text x="454.5" y="512">instr</text>
+            <text x="652.5" y="206">target</text>
+            <text x="652.5" y="286">eq?</text>
+            <text x="652.5" y="352">ALU</text>
+            <text x="652.5" y="365">result</text>
+            <text x="652.5" y="460">valB</text>
+            <text x="652.5" y="512">instr</text>
+            <text x="909.5" y="254">Write</text>
+            <text x="909.5" y="267">data</text>
+            <text x="909.5" y="512">instr</text>
+            <text x="1082.5" y="254">Write</text>
+            <text x="1082.5" y="267">data</text>
+            <text x="1082.5" y="512">instr</text>
+          </g>
+
+          <!-- Memories, PC, register file -->
+          <g class="box">
+            <rect x="50" y="333" width="38" height="62"/>
+            <rect x="108" y="305" width="62" height="95"/>
+            <rect x="312" y="242" width="100" height="213"/>
+            <rect x="710" y="265" width="85" height="225"/>
+          </g>
+          <g class="t-box">
+            <text x="69" y="360">PC</text>
+            <text x="139" y="345">Insn</text>
+            <text x="139" y="365">Mem</text>
+            <text x="752.5" y="298">Data</text>
+            <text x="752.5" y="318">Mem</text>
+          </g>
+          <g class="t-port">
+            <text x="69" y="386" text-anchor="middle">En</text>
+            <text x="318" y="314">R1</text>
+            <text x="318" y="347">R2</text>
+            <text x="318" y="401">W</text>
+            <text x="318" y="424">Datain</text>
+            <text x="716" y="359">Addr</text>
+            <text x="716" y="460">Datain</text>
+            <text x="722" y="484">En</text>
+            <text x="766" y="484">R/W</text>
+          </g>
+
+          <!-- Registers R0-R7 -->
+          <g class="field">
+            <rect x="375" y="246" width="33" height="25.5" class="r0"/>
+            <rect x="375" y="271.5" width="33" height="25.5"/>
+            <rect x="375" y="297" width="33" height="25.5"/>
+            <rect x="375" y="322.5" width="33" height="25.5"/>
+            <rect x="375" y="348" width="33" height="25.5"/>
+            <rect x="375" y="373.5" width="33" height="25.5"/>
+            <rect x="375" y="399" width="33" height="25.5"/>
+            <rect x="375" y="424.5" width="33" height="25.5"/>
+          </g>
+          <g class="t-reg">
+            <text x="369" y="263">R0</text>
+            <text x="369" y="288.5">R1</text>
+            <text x="369" y="314">R2</text>
+            <text x="369" y="339.5">R3</text>
+            <text x="369" y="365">R4</text>
+            <text x="369" y="390.5">R5</text>
+            <text x="369" y="416">R6</text>
+            <text x="369" y="441.5">R7</text>
+          </g>
+          <text x="391.5" y="263" class="t-field t-zero">0</text>
+
+          <!-- Arithmetic: constant 1, adders, ALU, sign extend -->
+          <g class="unit">
+            <rect x="75" y="215" width="30" height="30"/>
+            <polygon points="122,205 165,230 165,275 122,298 122,262 132,251.5 122,241"/>
+            <polygon points="538,155 585,180 585,225 538,248 538,215 550,201.5 538,188"/>
+            <polygon points="563,275 612,300 612,410 563,435 563,377 578,355 563,333"/>
+            <rect x="312" y="470" width="100" height="25"/>
+          </g>
+          <g class="t-unit">
+            <text x="90" y="235">1</text>
+            <text x="150" y="257" class="t-plus">+</text>
+            <text x="570" y="207" class="t-plus">+</text>
+            <text x="593" y="335">A</text>
+            <text x="593" y="360">L</text>
+            <text x="593" y="385">U</text>
+            <text x="362" y="486">Sign Extend</text>
+          </g>
+
+          <!-- Muxes -->
+          <g class="mux">
+            <polygon points="95,105 95,192 57,175 57,122"/>
+            <polygon points="515,352 550,368 550,430 515,445"/>
+            <polygon points="828,210 868,228 868,288 828,305"/>
+            <polygon points="997,410 1037,428 1037,480 997,497"/>
+          </g>
+          <g class="t-mux">
+            <text x="74" y="140">M</text><text x="78" y="156">U</text><text x="74" y="172">X</text>
+            <text x="534" y="385">M</text><text x="534" y="401">U</text><text x="534" y="417">X</text>
+            <text x="850" y="243">M</text><text x="850" y="259">U</text><text x="850" y="275">X</text>
+            <text x="1019" y="438">M</text><text x="1019" y="454">U</text><text x="1019" y="470">X</text>
+          </g>
+          <g class="t-sel">
+            <text x="88" y="145">0</text>
+            <text x="88" y="181">1</text>
+            <text x="519" y="380">0</text>
+            <text x="519" y="432">1</text>
+            <text x="832" y="244">0</text>
+            <text x="832" y="286">1</text>
+            <text x="1001" y="439">0</text>
+            <text x="1001" y="472">1</text>
+          </g>
+
+          <!-- Bit-field and signal labels -->
+          <g class="t-bits">
+            <text x="246" y="303">21-19</text>
+            <text x="246" y="336">18-16</text>
+            <text x="246" y="475">15-0</text>
+            <text x="960" y="428">2-0</text>
+            <text x="953" y="461">18-16</text>
+          </g>
+          <g class="t-sig">
+            <text x="281" y="303">regA</text>
+            <text x="281" y="336">regB</text>
+            <text x="972" y="292">data</text>
+            <text x="986" y="370">dest</text>
+          </g>
+        </svg>
+      </div>
+    </dialog>
     <script type="module" src="/main.js"></script>
   </body>
 </html>
