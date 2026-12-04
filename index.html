@@ -123,8 +123,15 @@
         <h2 id="lc2k-title">EECS 370 Project 3 - LC2K Pipelined Processor</h2>
         <button class="diagram-close" type="button" aria-label="Close diagram">[x]</button>
       </div>
+      <div class="sim-bar">
+        <button type="button" data-sim="reset">[reset]</button>
+        <button type="button" data-sim="back">[&lt; back]</button>
+        <button type="button" data-sim="step">[step &gt;]</button>
+        <button type="button" data-sim="run">[run]</button>
+        <span class="sim-cycle" aria-live="polite">cycle 0</span>
+      </div>
       <div class="diagram-body">
-        <svg class="lc2k" viewBox="15 55 1110 500" role="img" aria-label="LC2K five-stage pipelined processor datapath">
+        <svg class="lc2k" viewBox="15 28 1110 527" role="img" aria-label="LC2K five-stage pipelined processor datapath">
           <defs>
             <marker id="ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-red"/></marker>
             <marker id="ah-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-mag"/></marker>
@@ -308,7 +315,6 @@
             <text x="369" y="416">R6</text>
             <text x="369" y="441.5">R7</text>
           </g>
-          <text x="391.5" y="263" class="t-field t-zero">0</text>
 
           <!-- Arithmetic: constant 1, adders, ALU, sign extend -->
           <g class="unit">
@@ -366,7 +372,43 @@
             <text x="972" y="292">data</text>
             <text x="986" y="370">dest</text>
           </g>
+          <!-- Live values: filled in by main.js -->
+          <g class="sim-stage"></g>
+          <g class="sim-val"></g>
+          <g class="sim-event"></g>
         </svg>
+      </div>
+      <div class="sim-panel">
+        <section class="sim-code">
+          <h3>program</h3>
+          <textarea spellcheck="false" wrap="off" rows="12" aria-label="LC2K assembly"></textarea>
+          <div class="sim-code-bar">
+            <button type="button" data-sim="load">[assemble + load]</button>
+            <button type="button" data-sim="demo">[demo]</button>
+            <span class="sim-hint">ctrl+enter</span>
+          </div>
+          <pre class="sim-status" role="status"></pre>
+        </section>
+        <section>
+          <h3>registers</h3>
+          <table class="sim-regs">
+            <thead><tr><th>reg</th><th>value</th><th>prev</th><th>writes</th><th>last</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section>
+          <h3>memory</h3>
+          <div class="sim-scroll">
+            <table class="sim-memtab">
+              <thead><tr><th>addr</th><th>label</th><th>value</th><th>writes</th><th class="src">source</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h3>change log</h3>
+          <ol class="sim-log"></ol>
+        </section>
       </div>
     </dialog>
     <script type="module" src="/main.js"></script>
