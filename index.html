@@ -121,14 +121,14 @@
     <dialog class="diagram" id="lc2k" aria-labelledby="lc2k-title">
       <div class="diagram-head">
         <h2 id="lc2k-title">EECS 370 Project 3 - LC2K Pipelined Processor</h2>
+        <div class="sim-bar">
+          <button type="button" data-sim="reset">[reset]</button>
+          <button type="button" data-sim="back">[&lt; back]</button>
+          <button type="button" data-sim="step">[step &gt;]</button>
+          <button type="button" data-sim="run">[run]</button>
+          <span class="sim-cycle" aria-live="polite">cycle 0</span>
+        </div>
         <button class="diagram-close" type="button" aria-label="Close diagram">[x]</button>
-      </div>
-      <div class="sim-bar">
-        <button type="button" data-sim="reset">[reset]</button>
-        <button type="button" data-sim="back">[&lt; back]</button>
-        <button type="button" data-sim="step">[step &gt;]</button>
-        <button type="button" data-sim="run">[run]</button>
-        <span class="sim-cycle" aria-live="polite">cycle 0</span>
       </div>
       <div class="diagram-body">
         <svg class="lc2k" viewBox="15 28 1110 527" role="img" aria-label="LC2K five-stage pipelined processor datapath">
@@ -381,7 +381,7 @@
       <div class="sim-panel">
         <section class="sim-code">
           <h3>program</h3>
-          <textarea spellcheck="false" wrap="off" rows="12" aria-label="LC2K assembly"></textarea>
+          <textarea spellcheck="false" wrap="off" aria-label="LC2K assembly"></textarea>
           <div class="sim-code-bar">
             <button type="button" data-sim="load">[assemble + load]</button>
             <button type="button" data-sim="demo">[demo]</button>
@@ -391,10 +391,12 @@
         </section>
         <section>
           <h3>registers</h3>
-          <table class="sim-regs">
-            <thead><tr><th>reg</th><th>value</th><th>prev</th><th>writes</th><th>last</th></tr></thead>
-            <tbody></tbody>
-          </table>
+          <div class="sim-scroll">
+            <table class="sim-regs">
+              <thead><tr><th>reg</th><th>value</th><th>prev</th><th>writes</th><th>last</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </section>
         <section>
           <h3>memory</h3>

@@ -1,6 +1,7 @@
 /* Plain, single-column, monospace — in the spirit of ssi.inc */
 
 :root {
+  color-scheme: dark;
   --bg: #111214;
   --text: #d6d6d6;
   --heading: #e8e8e8;
@@ -15,6 +16,10 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* The whole site fits one screen: the page never scrolls, only the
+   resume window does. */
+html, body { height: 100%; overflow: hidden; }
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -27,8 +32,13 @@ body {
 
 .page {
   max-width: 1040px;
-  padding: 64px 24px 96px;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 24px 24px;
   margin: 0 auto;
+  overflow-y: auto; /* only kicks in on very short screens */
 }
 
 .name, .lead, .contact { text-align: center; }
@@ -50,7 +60,7 @@ body {
 
 .contact { color: var(--muted); }
 
-.page > .accordion { margin-top: 3em; }
+.page > .accordion { margin-top: 2.4em; flex: 1 1 auto; min-height: 220px; }
 
 h2 {
   font-size: 1rem;
@@ -111,7 +121,6 @@ a:focus-visible {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
-  transition: height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .panel {
@@ -168,12 +177,18 @@ a:focus-visible {
 
 .panel.open .panel-body { width: var(--open-w, 560px); }
 
-.panel-inner { width: var(--open-w, 560px); }
+.panel-inner {
+  width: var(--open-w, 560px);
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3c3d42 transparent;
+}
 
 .panel-content { padding: 1.4em 3ch 1.8em; }
 
 /* ---- LC2K diagram: hidden until the footer button opens it ---- */
-.page > .foot { margin-top: 4em; text-align: center; }
+.page > .foot { flex: none; margin-top: 1em; text-align: center; }
 
 .diagram-toggle,
 .diagram-close {
@@ -200,7 +215,8 @@ a:focus-visible {
 .diagram {
   width: min(2240px, calc(100vw - 32px));
   max-width: none;
-  max-height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 0;
   background: var(--bg);
@@ -210,14 +226,17 @@ a:focus-visible {
   color-scheme: dark;
 }
 
+.diagram[open] { display: flex; flex-direction: column; overflow: hidden; }
+
 .diagram::backdrop { background: rgba(0, 0, 0, 0.72); }
 
 .diagram-head {
+  flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 2ch;
-  padding: 0.8em 2ch;
+  gap: 0.4em 2ch;
+  padding: 0.6em 2ch;
   border-bottom: 1px solid var(--line);
 }
 
@@ -227,9 +246,10 @@ a:focus-visible {
   color: var(--heading);
 }
 
-.diagram-body { overflow-x: auto; padding: 1em 1.5ch; }
+/* The diagram takes whatever height is left and scales to fit it. */
+.diagram-body { flex: 1 1 0; min-height: 0; overflow: hidden; padding: 0.4em 1.5ch; }
 
-.lc2k { display: block; width: 100%; min-width: 860px; height: auto; }
+.lc2k { display: block; width: 100%; height: 100%; }
 
 .lc2k text { font-family: var(--mono); letter-spacing: 0; }
 
@@ -266,8 +286,10 @@ a:focus-visible {
 
 @media (max-width: 600px) {
   body { font-size: 14.5px; }
-  .accordion { flex-direction: column; height: auto !important; }
-  .panel { flex-direction: column; }
+  .accordion { flex-direction: column; }
+  .panel { flex-direction: column; flex: none; }
+  .panel.open { flex: 1 1 auto; min-height: 0; }
+  .panel.open .panel-body { flex: 1 1 auto; min-height: 0; }
   .panel + .panel { border-top: 1px solid var(--line); }
   .panel-body { border-right: 0 !important; }
   .tab {
@@ -287,8 +309,10 @@ a:focus-visible {
   }
   .panel.open .panel-body { grid-template-rows: 1fr; }
   .panel-inner { width: auto !important; min-height: 0; overflow: hidden; }
+  .panel.open .panel-inner { overflow-y: auto; }
   .panel-content { padding: 0.4em 0 1.6em; }
-  .page { padding: 40px 16px 64px; }
+  .page { padding: 28px 16px 16px; }
+  .page > .accordion { margin-top: 1.6em; }
   .name { font-size: 1.7rem; }
 }
 
@@ -297,7 +321,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.5ch;
-  padding: 0.5em 1.5ch 0;
+  margin-left: auto;
   font-size: 0.75rem;
 }
 .sim-bar button,
@@ -313,7 +337,7 @@ a:focus-visible {
 .sim-bar button:hover { color: var(--blue); }
 .sim-code-bar button:focus-visible,
 .sim-bar button:focus-visible { outline: 1px solid var(--blue); outline-offset: 2px; }
-.sim-cycle { margin-left: auto; color: var(--heading); }
+.sim-cycle { margin-left: 1.5ch; min-width: 15ch; color: var(--heading); }
 
 .lc2k .sim-val text { fill: #9fc4ff; font-size: 9px; text-anchor: middle; transition: fill 0.3s; }
 .lc2k .sim-val text.changed { fill: #ffe08a; }
@@ -331,23 +355,29 @@ a:focus-visible {
 .lc2k .sim-event .ev-sub { font-weight: normal; font-size: 9.5px; }
 .lc2k .sim-val text.fwd { fill: #d66bf0; font-weight: 700; }
 
+/* Fixed-height strip under the diagram; each column scrolls on its own. */
 .sim-panel {
+  flex: none;
+  height: clamp(170px, 32%, 330px);
   display: grid;
   grid-template-columns: minmax(200px, 1fr) auto auto minmax(180px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 1.2em 3ch;
-  padding: 0.4em 1.5ch 1.2em;
+  padding: 0 1.5ch 0.8em;
   border-top: 1px solid var(--line);
   font-size: 0.75rem;
+  line-height: 1.4;
 }
-@media (max-width: 1100px) { .sim-panel { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .sim-panel { grid-template-columns: 1fr; } }
+.sim-panel section { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 
-.sim-panel h3 { margin: 0.6em 0 0.5em; font-size: 0.75rem; color: var(--heading); }
+.sim-panel h3 { flex: none; margin: 0.6em 0 0.4em; font-size: 0.75rem; color: var(--heading); }
 
 .sim-code textarea {
   box-sizing: border-box;
+  flex: 1 1 0;
+  min-height: 3em;
   width: 100%;
-  resize: vertical;
+  resize: none;
   padding: 0.6em 1ch;
   background: #16171a;
   color: var(--text);
@@ -358,9 +388,9 @@ a:focus-visible {
   overflow-x: auto;
 }
 .sim-code textarea:focus { outline: 1px solid var(--blue); }
-.sim-code-bar { display: flex; align-items: center; gap: 0.5ch; margin-top: 0.3em; margin-left: -0.6ch; }
+.sim-code-bar { flex: none; display: flex; align-items: center; gap: 0.5ch; margin-top: 0.3em; margin-left: -0.6ch; }
 .sim-hint { margin-left: auto; color: var(--muted); }
-.sim-status { margin: 0.4em 0 0; white-space: pre-wrap; font: inherit; color: var(--muted); }
+.sim-status { flex: none; max-height: 4.2em; overflow-y: auto; margin: 0.3em 0 0; white-space: pre-wrap; font: inherit; color: var(--muted); }
 .sim-status.error { color: #ff6b8a; }
 
 .sim-panel table { border-collapse: collapse; }
@@ -374,11 +404,24 @@ a:focus-visible {
 .sim-panel tr.pc th::before { content: "> "; }
 .sim-panel tr.touched td { color: #ffe08a; }
 .sim-panel tr.written td { color: #7dff9a; background: rgba(125, 255, 154, 0.08); }
-.sim-scroll { max-height: 22em; overflow-y: auto; overflow-x: auto; }
+.sim-scroll { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-width: thin; }
 .sim-scroll thead th { position: sticky; top: 0; background: var(--bg); }
 
-.sim-log { margin: 0; padding: 0; list-style: none; max-height: 22em; overflow-y: auto; white-space: pre; }
+.sim-log { flex: 1 1 0; min-height: 0; margin: 0; padding: 0; list-style: none; overflow-y: auto; white-space: pre; scrollbar-width: thin; }
 .sim-log li { padding-left: 0; margin: 0 0 0.25em; color: var(--text); }
 .sim-log li::before { content: none; }
 .sim-log li.written { color: #7dff9a; }
 .sim-log li.empty { color: var(--muted); font-style: italic; }
+
+/* Below ~900px the diagram would be too small to read, so the popup
+   scrolls instead of squeezing everything into one screen. */
+@media (max-width: 900px) {
+  .diagram[open] { display: block; overflow: auto; }
+  .diagram { height: auto; }
+  .diagram-body { overflow-x: auto; }
+  .lc2k { min-width: 860px; height: auto; }
+  .sim-panel { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .sim-code textarea { flex: none; height: 14em; }
+  .sim-scroll, .sim-log { flex: none; max-height: 18em; }
+}
+@media (max-width: 600px) { .sim-panel { grid-template-columns: 1fr; } }
