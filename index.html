@@ -125,6 +125,11 @@
     <dialog class="diagram" id="lc2k" aria-labelledby="lc2k-title">
       <div class="diagram-head">
         <h2 id="lc2k-title">EECS 370 Project 3 - LC2K Pipelined Processor</h2>
+        <div class="view-controls">
+          <button type="button" aria-pressed="true" id="depth">3D</button>
+          <label>Angle <input type="range" min="-35" max="35" value="20" id="angle" /></label>
+          <button type="button" aria-pressed="false" id="zoom">Zoom</button>
+        </div>
         <div class="sim-bar">
           <button type="button" data-sim="reset">[reset]</button>
           <button type="button" data-sim="back">[&lt; back]</button>
@@ -141,6 +146,8 @@
             <marker id="ah-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-mag"/></marker>
           </defs>
 
+          <g class="projection">
+          <g class="sides" aria-hidden="true"></g>
           <!-- Wires (drawn first so blocks sit on top) -->
           <g class="w">
             <!-- PC mux -->
@@ -380,6 +387,7 @@
           <g class="sim-stage"></g>
           <g class="sim-val"></g>
           <g class="sim-event"></g>
+          </g>
         </svg>
       </div>
       <div class="sim-panel">

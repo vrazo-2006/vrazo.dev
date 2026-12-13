@@ -1,3 +1,4 @@
+import { setupView } from './pipeline-view.js'
 import { initState, step, disassemble, opcode, STAGES, OP } from './sim.js'
 import { assemble, DEMO_SOURCE } from './asm.js'
 
@@ -66,6 +67,7 @@ document.fonts.ready.then(fit)
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const svg = diagram.querySelector('svg.lc2k')
+setupView(diagram, svg)
 const cycleLabel = diagram.querySelector('.sim-cycle')
 const runButton = diagram.querySelector('[data-sim="run"]')
 const codeBox = diagram.querySelector('.sim-code textarea')
@@ -323,7 +325,8 @@ diagram.addEventListener('click', (e) => {
   if (act) actions[act]()
 })
 diagram.addEventListener('keydown', (e) => {
-  if (e.target.closest('textarea, input')) {
+  if (e.target.closest('input')) return
+  if (e.target.closest('textarea')) {
     // Ctrl/Cmd+Enter assembles and loads from the code box.
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) actions.load()
     return
