@@ -21,6 +21,12 @@
       <section class="topics" aria-live="polite">
         <h2>Algorithms</h2>
         <ul><li>Dynamic Programming</li></ul>
+        <section id="selection-sort">
+          <h3>Selection Sort</h3>
+          <p>Picture the unsorted part of the array as an imaginary array. It starts with all <var>n</var> elements. On each pass, find its smallest value and swap it with the value at its index 0.</p>
+          <p>Now move the imaginary array’s left edge one position to the right. Its size drops from <var>n</var> to <var>n</var> &minus; 1, then to <var>n</var> &minus; 2, and so on. Only the boundary moves after the swap. Once one element remains, the array is sorted.</p>
+          <p>For example, <code>[8, 5, 2, 7]</code> becomes <code>[2, 5, 8, 7]</code>. The next pass considers only <code>[5, 8, 7]</code>. Its index 0 is index 1 in the original array.</p>
+        </section>
       </section>
       <script type="module" src="./map.js"></script>
     </main>

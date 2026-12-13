@@ -12,6 +12,7 @@ for (const node of nodes) {
   node.addEventListener('click', () => {
     for (const button of nodes) button.setAttribute('aria-pressed', button === node)
     heading.textContent = node.textContent
+    document.querySelector('#selection-sort').hidden = node.textContent !== 'Algorithms'
     list.replaceChildren(...topics[node.textContent].map(topic => {
       const item = document.createElement('li')
       item.textContent = topic

@@ -64,3 +64,6 @@
 .topics h2 { color: var(--blue); font-size: 1.15rem; }
 .topics ul { padding-left: 2ch; margin-top: .8rem; line-height: 2; }
 .topics li::marker { color: var(--muted); }
+
+#selection-sort h3 { margin-top: 1rem; color: var(--heading); }
+#selection-sort p { margin: .75rem 0; line-height: 1.6; }
