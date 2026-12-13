@@ -1,0 +1,66 @@
+.learn {
+  max-width: 820px;
+  margin: auto;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+.learn nav { display: flex; justify-content: space-between; font-size: .875rem; }
+.learn h1 { margin: 1.2em 0 .8em; color: var(--heading); }
+.map {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  isolation: isolate;
+  gap: 8rem 1rem;
+  padding: 2rem 0;
+  background: radial-gradient(#2a2d33 1px, transparent 1px) center / 16px 16px;
+}
+
+/* Each vertical rail joins the centers of a pair of nodes. */
+.map::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4rem calc(25% - .25rem);
+  border-inline: 2px solid #43536b;
+  background: linear-gradient(#43536b, #43536b) center / 100% 2px no-repeat;
+}
+
+.hub, .map button {
+  background: #191c21;
+  border: 1px solid #414650;
+  border-radius: .6rem;
+  color: var(--heading);
+  font: inherit;
+}
+
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: .6em 1em;
+  border-radius: 2em;
+  white-space: nowrap;
+}
+
+.map button {
+  justify-self: center;
+  width: min(100%, 13rem);
+  height: 4rem;
+  cursor: pointer;
+}
+
+.map button:hover, .map button:focus-visible { border-color: var(--blue); }
+.map button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: #92beff;
+  background: #182944;
+}
+
+.topics { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.topics h2 { color: var(--blue); font-size: 1.15rem; }
+.topics ul { padding-left: 2ch; margin-top: .8rem; line-height: 2; }
+.topics li::marker { color: var(--muted); }

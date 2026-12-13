@@ -206,27 +206,7 @@ a:focus-visible {
   font-size: 0.8125rem;
 }
 
-.courses summary {
-  padding: 0.6em 0;
-  cursor: pointer;
-  color: var(--text);
-}
-
-.courses summary:hover,
-.courses summary:focus-visible,
-.courses details[open] summary { color: var(--blue); }
-
-.courses ul {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  z-index: 1;
-  width: 100%;
-  padding: 1em;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  list-style: none;
-}
+.courses a { padding: 0.6em 0; }
 
 @media (max-width: 600px) {
   .page > .foot { grid-template-columns: 1fr; }
