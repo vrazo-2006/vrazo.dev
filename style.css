@@ -208,6 +208,14 @@ a:focus-visible {
 
 .courses a { padding: 0.6em 0; }
 
+.courses .play {
+  padding: 0.6em 1.2ch;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.courses .play:hover { background: #192c45; text-decoration: none; }
+
 @media (max-width: 600px) {
   .page > .foot { grid-template-columns: 1fr; }
   .foot > .diagram-toggle { grid-column: 1; justify-self: start; }
